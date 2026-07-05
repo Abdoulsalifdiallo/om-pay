@@ -60,6 +60,11 @@ export class Login implements OnInit, OnDestroy {
   }
 
   submit(): void {
+    if (this.countryCode() !== '+221') {
+      this.errorMessage.set(this.i18n.t('login.errorCountryUnsupported'));
+      return;
+    }
+
     const phone = this.phone();
     if (!SENEGAL_PHONE_PATTERN.test(phone)) {
       this.errorMessage.set(this.i18n.t('login.errorPhone'));

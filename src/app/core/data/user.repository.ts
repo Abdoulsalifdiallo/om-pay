@@ -1,4 +1,5 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
+import { StorageService } from '../services/storage.service';
 import { User } from '../models/user.model';
 
 /**
@@ -6,6 +7,8 @@ import { User } from '../models/user.model';
  * uniquement pour les besoins de cet examen, jamais un vrai mécanisme de sécurité.
  */
 export const MOCK_PIN = '1234';
+
+const STORAGE_KEY = 'user-balance';
 
 const SEED_USER: User = {
   id: 'user-1',
@@ -19,12 +22,16 @@ const SEED_USER: User = {
 
 /**
  * REPOSITORY : abstrait l'accès aux données utilisateur. Implémentation locale
- * (mock, en mémoire) aujourd'hui, remplaçable demain par un appel HTTP sans
- * changer les consommateurs (AuthService, etc.).
+ * (mock, persistée via StorageService pour le solde) aujourd'hui, remplaçable
+ * demain par un appel HTTP sans changer les consommateurs (AuthService, etc.).
  */
 @Injectable({ providedIn: 'root' })
 export class UserRepository {
-  private user: User = { ...SEED_USER };
+  private readonly storage = inject(StorageService);
+  private user: User = {
+    ...SEED_USER,
+    balance: this.storage.get<number>(STORAGE_KEY) ?? SEED_USER.balance,
+  };
 
   getCurrentUser(): User {
     return { ...this.user };
@@ -32,6 +39,7 @@ export class UserRepository {
 
   updateBalance(newBalance: number): User {
     this.user = { ...this.user, balance: newBalance };
+    this.storage.set(STORAGE_KEY, newBalance);
     return this.getCurrentUser();
   }
 }

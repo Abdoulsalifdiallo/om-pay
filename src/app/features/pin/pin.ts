@@ -1,4 +1,4 @@
-import { Component, OnInit, computed, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { Keypad } from '../../shared/keypad/keypad';
 import { AuthService } from '../../core/auth/auth.service';
@@ -23,7 +23,7 @@ function shuffledDigits(): number[] {
   templateUrl: './pin.html',
   styleUrl: './pin.scss',
 })
-export class Pin implements OnInit {
+export class Pin {
   private readonly router = inject(Router);
   private readonly auth = inject(AuthService);
   protected readonly i18n = inject(I18nService);
@@ -37,12 +37,6 @@ export class Pin implements OnInit {
     Array.from({ length: PIN_LENGTH }, (_, i) => i < this.enteredDigits().length),
   );
   protected readonly canConfirm = computed(() => this.enteredDigits().length === PIN_LENGTH);
-
-  ngOnInit(): void {
-    if (!this.auth.pendingPhone()) {
-      this.router.navigateByUrl('/login');
-    }
-  }
 
   pressDigit(digit: number): void {
     if (this.isLocked() || this.enteredDigits().length >= PIN_LENGTH) {

@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 import { authGuard } from './core/guards/auth.guard';
+import { pinGuard } from './core/guards/pin.guard';
 
 export const routes: Routes = [
   { path: '', pathMatch: 'full', redirectTo: 'login' },
@@ -9,6 +10,7 @@ export const routes: Routes = [
   },
   {
     path: 'pin',
+    canActivate: [pinGuard],
     loadComponent: () => import('./features/pin/pin').then((m) => m.Pin),
   },
   {
