@@ -27,6 +27,23 @@ Un seul dépôt, trois branches indépendantes (chaque branche contient un livra
 Voir [`SPEC.md`](./SPEC.md) pour la spécification fonctionnelle détaillée (écrans, flux,
 modèle de données, thème) commune aux deux implémentations.
 
+## Lancer le projet Angular
+
+Prérequis : Node.js 20+ et npm. Depuis la racine de cette branche (`angular`) :
+
+```bash
+npm install       # installe les dépendances (déjà fait si node_modules existe)
+npm start         # ou: ng serve — lance l'app en dev sur http://localhost:4200
+npm run build     # ou: ng build — build de production dans dist/om-pay
+```
+
+### Identifiants de démonstration
+
+Toutes les données sont mockées en local (pas de backend) :
+
+- Numéro de téléphone : `777669595` (indicatif `+221`)
+- Code secret (PIN) : `1234`
+
 ## Auteur
 
 Projet réalisé dans le cadre de l'examen de rattrapage L3 S2.
