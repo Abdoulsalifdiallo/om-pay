@@ -1,0 +1,88 @@
+<div class="profile">
+  <header class="profile__header">
+    <a routerLink="/home" class="profile__back" aria-label="Retour">
+      <svg viewBox="0 0 24 24" width="20" height="20"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+    </a>
+  </header>
+
+  <section class="profile__identity">
+    <div class="profile__avatar">
+      <svg viewBox="0 0 24 24" width="40" height="40" fill="currentColor">
+        <circle cx="12" cy="8" r="4" />
+        <path d="M4 20c0-4.4 3.6-7 8-7s8 2.6 8 7" />
+      </svg>
+    </div>
+    <h1 class="profile__name">{{ user()?.firstName }} {{ user()?.lastName }}</h1>
+    <p class="profile__phone">{{ user()?.countryCode }} {{ user()?.phone }}</p>
+  </section>
+
+  <section class="profile__settings">
+    <div class="profile__row">
+      <span>{{ i18n.t('profile.dark') }}</span>
+      <button
+        type="button"
+        class="profile__switch"
+        [class.profile__switch--on]="theme.isDark()"
+        (click)="toggleDark()"
+        role="switch"
+        [attr.aria-checked]="theme.isDark()"
+      >
+        <span class="profile__switch-knob"></span>
+      </button>
+    </div>
+
+    <div class="profile__row">
+      <span>{{ i18n.t('profile.scanner') }}</span>
+      <button
+        type="button"
+        class="profile__switch"
+        [class.profile__switch--on]="settings.scannerEnabled()"
+        (click)="toggleScanner()"
+        role="switch"
+        [attr.aria-checked]="settings.scannerEnabled()"
+      >
+        <span class="profile__switch-knob"></span>
+      </button>
+    </div>
+
+    <div class="profile__row">
+      <span>{{ i18n.t('profile.language') }}</span>
+      <div class="profile__lang">
+        <button
+          type="button"
+          class="profile__lang-btn"
+          [class.profile__lang-btn--active]="i18n.lang() === 'fr'"
+          (click)="setLang('fr')"
+        >
+          FR
+        </button>
+        <button
+          type="button"
+          class="profile__lang-btn"
+          [class.profile__lang-btn--active]="i18n.lang() === 'en'"
+          (click)="setLang('en')"
+        >
+          EN
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <button type="button" class="om-btn profile__logout" (click)="askLogoutConfirmation()">
+    {{ i18n.t('profile.logout') }}
+  </button>
+
+  <p class="profile__version">{{ i18n.t('profile.version') }}</p>
+
+  @if (showLogoutConfirm()) {
+    <div class="profile__modal-backdrop" (click)="cancelLogout()">
+      <div class="profile__modal-card" (click)="$event.stopPropagation()">
+        <p>{{ i18n.t('profile.logoutConfirm') }}</p>
+        <div class="profile__modal-actions">
+          <button type="button" class="om-btn om-btn--ghost" (click)="cancelLogout()">{{ i18n.t('common.cancel') }}</button>
+          <button type="button" class="om-btn om-btn--primary" (click)="confirmLogout()">{{ i18n.t('common.confirm') }}</button>
+        </div>
+      </div>
+    </div>
+  }
+</div>

@@ -1,0 +1,245 @@
+.home {
+  min-height: 100%;
+  background: var(--om-bg);
+  color: var(--om-text);
+  padding-bottom: 2rem;
+  position: relative;
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.25rem 1.25rem 0.5rem;
+  }
+
+  &__greeting {
+    font-size: 1.05rem;
+    margin: 0;
+    font-weight: 600;
+  }
+
+  &__icon-btn {
+    background: transparent;
+    border: none;
+    color: var(--om-text);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0.4rem;
+    border-radius: 50%;
+    text-decoration: none;
+
+    &:hover {
+      background: var(--om-border);
+    }
+
+    &--spinning svg {
+      animation: spin 0.8s linear infinite;
+    }
+  }
+
+  &__balance {
+    padding: 0.5rem 1.25rem 1.25rem;
+  }
+
+  &__balance-label {
+    color: var(--om-text-muted);
+    font-size: 0.85rem;
+  }
+
+  &__balance-row {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-top: 0.25rem;
+  }
+
+  &__balance-value {
+    font-size: 1.6rem;
+    font-weight: 700;
+  }
+
+  &__operation {
+    margin: 0 1.25rem;
+    background: var(--om-surface-dark);
+    border-radius: 20px;
+    padding: 1rem;
+    color: #fff;
+  }
+
+  &__tabs {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    padding: 0.25rem;
+    margin-bottom: 1rem;
+  }
+
+  &__tab {
+    flex: 1;
+    border: none;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.7);
+    padding: 0.5rem;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+
+    &--active {
+      background: var(--om-orange);
+      color: #fff;
+    }
+  }
+
+  &__scan-btn {
+    border: none;
+    background: transparent;
+    color: #fff;
+    padding: 0.4rem;
+    cursor: pointer;
+    display: inline-flex;
+  }
+
+  &__form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  &__form-error {
+    color: var(--om-danger);
+    font-size: 0.85rem;
+    margin: 0;
+  }
+
+  &__submit {
+    width: 100%;
+  }
+
+  &__maxit {
+    display: block;
+    width: calc(100% - 2.5rem);
+    margin: 1.25rem 1.25rem 0;
+    background: var(--om-surface);
+    border: 1px dashed var(--om-border);
+    color: var(--om-text-muted);
+    border-radius: 12px;
+    padding: 0.75rem 1rem;
+    text-align: left;
+    font-size: 0.85rem;
+    cursor: pointer;
+  }
+
+  &__history {
+    margin: 1.5rem 1.25rem 0;
+  }
+
+  &__history-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    h2 {
+      font-size: 1rem;
+      margin: 0;
+    }
+  }
+
+  &__history-empty {
+    color: var(--om-text-muted);
+    font-size: 0.9rem;
+  }
+
+  &__history-list {
+    list-style: none;
+    margin: 0.75rem 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  &__history-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    background: var(--om-surface);
+    border: 1px solid var(--om-border);
+    border-radius: 14px;
+    padding: 0.7rem 0.85rem;
+  }
+
+  &__history-icon {
+    font-size: 1.3rem;
+  }
+
+  &__history-info {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+  }
+
+  &__history-label {
+    font-weight: 600;
+    font-size: 0.9rem;
+  }
+
+  &__history-counterparty {
+    color: var(--om-text-muted);
+    font-size: 0.8rem;
+  }
+
+  &__history-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+  }
+
+  &__history-amount {
+    color: var(--om-danger);
+    font-weight: 600;
+    font-size: 0.9rem;
+  }
+
+  &__history-date {
+    color: var(--om-text-muted);
+    font-size: 0.75rem;
+  }
+
+  &__scan-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 150;
+    display: flex;
+    align-items: flex-end;
+  }
+
+  &__scan-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+  }
+
+  &__scan-card {
+    position: relative;
+    width: 100%;
+    background: var(--om-surface);
+    color: var(--om-text);
+    border-radius: 20px 20px 0 0;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    text-align: center;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

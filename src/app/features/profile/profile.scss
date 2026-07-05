@@ -1,0 +1,166 @@
+.profile {
+  min-height: 100%;
+  background: var(--om-bg);
+  color: var(--om-text);
+  padding-bottom: 2rem;
+  position: relative;
+
+  &__header {
+    padding: 1.25rem;
+  }
+
+  &__back {
+    display: inline-flex;
+    color: var(--om-text);
+    text-decoration: none;
+  }
+
+  &__identity {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 0.5rem 1.25rem 1.5rem;
+  }
+
+  &__avatar {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: var(--om-orange);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 0.75rem;
+  }
+
+  &__name {
+    margin: 0;
+    font-size: 1.1rem;
+  }
+
+  &__phone {
+    margin: 0.15rem 0 0;
+    color: var(--om-text-muted);
+    font-size: 0.9rem;
+  }
+
+  &__settings {
+    margin: 0 1.25rem;
+    background: var(--om-surface);
+    border: 1px solid var(--om-border);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+
+  &__row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 1.1rem;
+
+    &:not(:last-child) {
+      border-bottom: 1px solid var(--om-border);
+    }
+  }
+
+  &__switch {
+    width: 44px;
+    height: 26px;
+    border-radius: 999px;
+    border: none;
+    background: var(--om-border);
+    position: relative;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+
+    &--on {
+      background: var(--om-orange);
+    }
+  }
+
+  &__switch-knob {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #fff;
+    transition: transform 0.15s ease;
+
+    .profile__switch--on & {
+      transform: translateX(18px);
+    }
+  }
+
+  &__lang {
+    display: flex;
+    gap: 0.4rem;
+  }
+
+  &__lang-btn {
+    border: 1px solid var(--om-border);
+    background: transparent;
+    color: var(--om-text-muted);
+    border-radius: 8px;
+    padding: 0.25rem 0.6rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+
+    &--active {
+      color: #fff;
+      background: var(--om-orange);
+      border-color: var(--om-orange);
+    }
+  }
+
+  &__logout {
+    display: block;
+    width: calc(100% - 2.5rem);
+    margin: 1.5rem 1.25rem 0;
+    background: transparent;
+    border: 1px solid var(--om-danger);
+    color: var(--om-danger);
+  }
+
+  &__version {
+    text-align: center;
+    color: var(--om-text-muted);
+    font-size: 0.75rem;
+    margin: 1.5rem 0 0;
+  }
+
+  &__modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    z-index: 200;
+  }
+
+  &__modal-card {
+    background: var(--om-surface);
+    color: var(--om-text);
+    border-radius: 16px;
+    padding: 1.5rem;
+    max-width: 320px;
+    width: 100%;
+    text-align: center;
+  }
+
+  &__modal-actions {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 1rem;
+
+    .om-btn {
+      flex: 1;
+    }
+  }
+}

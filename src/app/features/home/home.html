@@ -1,0 +1,172 @@
+<div class="home">
+  <header class="home__header">
+    <a routerLink="/profile" class="home__icon-btn" aria-label="Profil">
+      <svg viewBox="0 0 24 24" width="22" height="22"><path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+    </a>
+
+    <h1 class="home__greeting">{{ i18n.t('home.hello', { name: user()?.firstName ?? '' }) }}</h1>
+
+    <button type="button" class="home__icon-btn" (click)="openQrModal()" aria-label="QR code">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+        <rect x="3" y="3" width="7" height="7" />
+        <rect x="14" y="3" width="7" height="7" />
+        <rect x="3" y="14" width="7" height="7" />
+        <rect x="14" y="14" width="3" height="3" />
+        <rect x="18" y="18" width="3" height="3" />
+        <rect x="14" y="18" width="3" height="3" />
+        <rect x="18" y="14" width="3" height="3" />
+      </svg>
+    </button>
+  </header>
+
+  <section class="home__balance">
+    <span class="home__balance-label">Solde</span>
+    <div class="home__balance-row">
+      <span class="home__balance-value">
+        @if (wallet.isBalanceVisible()) {
+          {{ formatAmount(wallet.balance()) }} FCFA
+        } @else {
+          {{ i18n.t('home.balanceHidden') }}
+        }
+      </span>
+      <button type="button" class="home__icon-btn" (click)="toggleBalanceVisibility()" aria-label="Afficher/masquer le solde">
+        @if (wallet.isBalanceVisible()) {
+          <svg viewBox="0 0 24 24" width="20" height="20"><path d="M3 3l18 18M10.6 10.6a3 3 0 004.24 4.24M9.88 4.24A10.94 10.94 0 0112 4c6 0 10 7 10 7a17.9 17.9 0 01-3.22 4.19M6.1 6.1A17.7 17.7 0 002 11s4 7 10 7c1.35 0 2.62-.28 3.78-.77" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg>
+        } @else {
+          <svg viewBox="0 0 24 24" width="20" height="20"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7Z" fill="none" stroke="currentColor" stroke-width="1.8" /><circle cx="12" cy="12" r="3" fill="currentColor" /></svg>
+        }
+      </button>
+    </div>
+  </section>
+
+  <section class="home__operation">
+    <div class="home__tabs">
+      <button type="button" class="home__tab" [class.home__tab--active]="activeTab() === 'payment'" (click)="selectTab('payment')">
+        {{ i18n.t('home.pay') }}
+      </button>
+      <button type="button" class="home__tab" [class.home__tab--active]="activeTab() === 'transfer'" (click)="selectTab('transfer')">
+        {{ i18n.t('home.transfer') }}
+      </button>
+
+      @if (settings.scannerEnabled()) {
+        <button type="button" class="home__scan-btn" (click)="openScanModal()" aria-label="Scanner">
+          <svg viewBox="0 0 24 24" width="20" height="20">
+            <path
+              d="M4 8V5a1 1 0 011-1h3M20 8V5a1 1 0 00-1-1h-3M4 16v3a1 1 0 001 1h3M20 16v3a1 1 0 01-1 1h-3"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </button>
+      }
+    </div>
+
+    <div class="home__form">
+      <input
+        class="om-input"
+        type="text"
+        inputmode="numeric"
+        [placeholder]="counterpartyLabel()"
+        [value]="counterpartyInput()"
+        (input)="counterpartyInput.set($any($event.target).value)"
+      />
+      <input
+        class="om-input"
+        type="number"
+        min="0"
+        [placeholder]="i18n.t('home.amount')"
+        [value]="amountInput()"
+        (input)="amountInput.set($any($event.target).value)"
+      />
+
+      @if (formError()) {
+        <p class="home__form-error">{{ formError() }}</p>
+      }
+
+      <button type="button" class="om-btn om-btn--primary home__submit" (click)="submit()">
+        {{ i18n.t('home.validate') }}
+      </button>
+    </div>
+  </section>
+
+  <button type="button" class="home__maxit" (click)="openMaxIt()">
+    {{ i18n.t('home.maxit') }}
+  </button>
+
+  <section class="home__history">
+    <div class="home__history-header">
+      <h2>{{ i18n.t('home.history') }}</h2>
+      <button
+        type="button"
+        class="home__icon-btn"
+        (click)="refreshHistory()"
+        [class.home__icon-btn--spinning]="wallet.isRefreshing()"
+        aria-label="Actualiser"
+      >
+        <svg viewBox="0 0 24 24" width="18" height="18">
+          <path
+            d="M4 4v6h6M20 20v-6h-6M5.5 9a7 7 0 0112.6-2M18.5 15a7 7 0 01-12.6 2"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+          />
+        </svg>
+      </button>
+    </div>
+
+    @if (wallet.history().length === 0) {
+      <p class="home__history-empty">{{ i18n.t('home.historyEmpty') }}</p>
+    } @else {
+      <ul class="home__history-list">
+        @for (transaction of wallet.history(); track transaction.id) {
+          <li class="home__history-item">
+            <span class="home__history-icon">{{ transaction.type === 'payment' ? '🧾' : '💸' }}</span>
+            <span class="home__history-info">
+              <span class="home__history-label">{{ transactionLabel(transaction) }}</span>
+              <span class="home__history-counterparty">{{ transaction.counterparty }}</span>
+            </span>
+            <span class="home__history-meta">
+              <span class="home__history-amount">- {{ formatAmount(transaction.amount) }} CFA</span>
+              <span class="home__history-date">{{ formatDate(transaction.createdAt) }}</span>
+            </span>
+          </li>
+        }
+      </ul>
+    }
+  </section>
+
+  @if (showQrModal()) {
+    <app-qr-modal
+      [value]="fullPhone()"
+      [title]="i18n.t('home.qrTitle')"
+      [subtitle]="i18n.t('home.qrSubtitle')"
+      [closeLabel]="i18n.t('common.close')"
+      (close)="closeQrModal()"
+    />
+  }
+
+  @if (showScanModal()) {
+    <div class="home__scan-modal">
+      <div class="home__scan-backdrop" (click)="closeScanModal()"></div>
+      <div class="home__scan-card">
+        <p>{{ i18n.t('home.scan') }}</p>
+        <button type="button" class="om-btn om-btn--primary" (click)="simulateScan()">
+          {{ i18n.t('common.confirm') }}
+        </button>
+        <button type="button" class="om-btn om-btn--ghost" (click)="closeScanModal()">
+          {{ i18n.t('common.cancel') }}
+        </button>
+      </div>
+    </div>
+  }
+
+  @if (toast(); as t) {
+    <div class="om-toast" [class.om-toast--error]="t.type === 'error'" [class.om-toast--success]="t.type === 'success'">
+      {{ t.text }}
+    </div>
+  }
+</div>

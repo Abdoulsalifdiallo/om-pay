@@ -7,8 +7,9 @@ import { TransactionFactory } from './transaction-factory';
 import { PaymentValidator } from './validators/payment-validator';
 import { TransferValidator } from './validators/transfer-validator';
 import { OperationValidator } from './validators/operation-validator';
+import { TranslationKey } from '../services/i18n.service';
 
-export type OperationOutcome = { success: true } | { success: false; errorKey: string };
+export type OperationOutcome = { success: true } | { success: false; errorKey: TranslationKey };
 
 /** Délai simulé (ms) pour le rafraîchissement de l'historique. */
 const REFRESH_DELAY_MS = 500;

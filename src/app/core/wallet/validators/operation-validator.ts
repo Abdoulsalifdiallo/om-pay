@@ -1,5 +1,7 @@
+import { TranslationKey } from '../../services/i18n.service';
+
 /** Résultat de validation : soit valide, soit porteur d'une clé i18n d'erreur. */
-export type ValidationResult = { valid: true } | { valid: false; errorKey: string };
+export type ValidationResult = { valid: true } | { valid: false; errorKey: TranslationKey };
 
 /**
  * STRATEGY : contrat commun aux validations d'opération (Payer / Transférer),
