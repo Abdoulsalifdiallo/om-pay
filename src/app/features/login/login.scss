@@ -1,0 +1,113 @@
+.login {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  background: var(--om-bg);
+  color: var(--om-text);
+  position: relative;
+
+  &__lang {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.4rem;
+    padding: 1rem 1.25rem 0;
+  }
+
+  &__lang-btn {
+    border: 1px solid var(--om-border);
+    background: transparent;
+    color: var(--om-text-muted);
+    border-radius: 8px;
+    padding: 0.25rem 0.6rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+
+    &--active {
+      color: var(--om-orange);
+      border-color: var(--om-orange);
+    }
+  }
+
+  &__carousel {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 1.5rem 2rem;
+    gap: 1rem;
+    min-height: 260px;
+  }
+
+  &__slide {
+    h1 {
+      font-size: 1.4rem;
+      margin: 0 0 0.5rem;
+    }
+
+    p {
+      margin: 0;
+      color: var(--om-text-muted);
+      font-size: 0.95rem;
+    }
+  }
+
+  &__dots {
+    display: flex;
+    gap: 0.4rem;
+  }
+
+  &__dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    border: none;
+    background: var(--om-border);
+    cursor: pointer;
+    padding: 0;
+
+    &--active {
+      background: var(--om-orange);
+      width: 20px;
+      border-radius: 4px;
+    }
+  }
+
+  &__card {
+    background: var(--om-surface);
+    border-radius: 24px 24px 0 0;
+    padding: 1.75rem 1.5rem 1.25rem;
+    box-shadow: 0 -4px 24px rgba(0, 0, 0, 0.06);
+
+    h2 {
+      margin: 0 0 0.25rem;
+      font-size: 1.25rem;
+    }
+  }
+
+  &__subtitle {
+    margin: 0 0 1.25rem;
+    color: var(--om-text-muted);
+    font-size: 0.9rem;
+  }
+
+  &__error {
+    color: var(--om-danger);
+    font-size: 0.85rem;
+    margin: 0.6rem 0 0;
+  }
+
+  &__submit {
+    width: 100%;
+    margin-top: 1.25rem;
+  }
+
+  &__footer {
+    text-align: center;
+    color: var(--om-text-muted);
+    font-size: 0.75rem;
+    margin: 1.25rem 0 0;
+  }
+}

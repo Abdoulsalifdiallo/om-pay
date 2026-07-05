@@ -1,0 +1,69 @@
+<div class="login">
+  <div class="login__lang">
+    <button
+      type="button"
+      class="login__lang-btn"
+      [class.login__lang-btn--active]="i18n.lang() === 'fr'"
+      (click)="setLang('fr')"
+    >
+      FR
+    </button>
+    <button
+      type="button"
+      class="login__lang-btn"
+      [class.login__lang-btn--active]="i18n.lang() === 'en'"
+      (click)="setLang('en')"
+    >
+      EN
+    </button>
+  </div>
+
+  <div class="login__carousel">
+    <svg class="login__logo" width="56" height="56" viewBox="0 0 56 56" fill="none" aria-hidden="true">
+      <circle cx="28" cy="28" r="28" fill="#FF7900" />
+      <path d="M16 30l8 8 16-18" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+    </svg>
+
+    <div class="login__slide">
+      <h1>{{ i18n.t(slides[currentSlide()].titleKey) }}</h1>
+      <p>{{ i18n.t(slides[currentSlide()].descKey) }}</p>
+    </div>
+
+    <div class="login__dots">
+      @for (slide of slides; track slide.titleKey; let i = $index) {
+        <button
+          type="button"
+          class="login__dot"
+          [class.login__dot--active]="i === currentSlide()"
+          (click)="goToSlide(i)"
+          [attr.aria-label]="'Slide ' + (i + 1)"
+        ></button>
+      }
+    </div>
+  </div>
+
+  <div class="login__card">
+    <h2>{{ i18n.t('login.welcome') }}</h2>
+    <p class="login__subtitle">{{ i18n.t('login.subtitle') }}</p>
+
+    <app-phone-input
+      [(countryCode)]="countryCode"
+      [(phone)]="phone"
+      [placeholder]="i18n.t('login.phonePlaceholder')"
+    />
+
+    @if (errorMessage()) {
+      <p class="login__error">{{ errorMessage() }}</p>
+    }
+
+    <button type="button" class="om-btn om-btn--primary login__submit" (click)="submit()" [disabled]="isSubmitting()">
+      {{ i18n.t('login.submit') }}
+    </button>
+
+    <p class="login__footer">{{ i18n.t('login.footer', { year }) }}</p>
+  </div>
+
+  @if (toastMessage(); as message) {
+    <div class="om-toast">{{ message }}</div>
+  }
+</div>

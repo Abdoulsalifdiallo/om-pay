@@ -51,6 +51,12 @@ export class AuthService {
     return this.attemptsLeftSignal() > 0;
   }
 
+  /** Annule la vérification en cours (bouton "Fermer" de l'écran PIN). */
+  cancelPendingLogin(): void {
+    this.pendingPhoneSignal.set(null);
+    this.attemptsLeftSignal.set(MAX_PIN_ATTEMPTS);
+  }
+
   /** Recharge l'utilisateur courant depuis le repository (ex. après une opération). */
   refreshUser(): void {
     if (this.isAuthenticated()) {
