@@ -4,6 +4,7 @@ import '../auth/auth_controller.dart';
 import '../data/transaction_repository.dart';
 import '../data/user_repository.dart';
 import '../models/transaction.dart';
+import '../services/storage_service.dart';
 import 'transaction_factory.dart';
 import 'validators/operation_validator.dart';
 import 'validators/payment_validator.dart';
@@ -14,18 +15,27 @@ import 'validators/transfer_validator.dart';
 /// entre validateurs (Strategy), fabrique de transaction (Factory) et
 /// dépôts de données (Repository). Notifie ses observateurs (Observer) à
 /// chaque changement d'état pertinent pour l'UI.
+// Les paramètres nommés `userRepository`/`transactionRepository` ne sont pas
+// convertis en "initializing formals" (`this._userRepository`) : le nom d'un
+// formal serait alors préfixé par `_`, ce qui le rendrait impossible à
+// utiliser comme argument nommé depuis main.dart (autre bibliothèque).
 class WalletController extends ChangeNotifier {
   WalletController({
     required AuthController authController,
     required UserRepository userRepository,
     required TransactionRepository transactionRepository,
+    required StorageService storageService,
   })  : _auth = authController,
+        // ignore: prefer_initializing_formals
         _userRepository = userRepository,
-        _transactionRepository = transactionRepository;
+        // ignore: prefer_initializing_formals
+        _transactionRepository = transactionRepository,
+        _storage = storageService;
 
   final AuthController _auth;
   final UserRepository _userRepository;
   final TransactionRepository _transactionRepository;
+  final StorageService _storage;
 
   final OperationValidator _paymentValidator = PaymentValidator();
   final OperationValidator _transferValidator = TransferValidator();
@@ -33,17 +43,28 @@ class WalletController extends ChangeNotifier {
   List<Transaction> _history = [];
   bool _isBalanceVisible = false;
   bool _isLoadingHistory = false;
+  bool _isScannerEnabled = false;
 
   List<Transaction> get history => List.unmodifiable(_history);
   bool get isBalanceVisible => _isBalanceVisible;
   bool get isLoadingHistory => _isLoadingHistory;
+  bool get isScannerEnabled => _isScannerEnabled;
   double get balance => _auth.currentUser?.balance ?? 0;
 
-  Future<void> init() => refreshHistory(delay: Duration.zero);
+  Future<void> init() async {
+    _isScannerEnabled = await _storage.readScannerEnabled();
+    await refreshHistory(delay: Duration.zero);
+  }
 
   void toggleBalanceVisibility() {
     _isBalanceVisible = !_isBalanceVisible;
     notifyListeners();
+  }
+
+  Future<void> setScannerEnabled(bool value) async {
+    _isScannerEnabled = value;
+    notifyListeners();
+    await _storage.writeScannerEnabled(value);
   }
 
   Future<void> refreshHistory({Duration delay = const Duration(milliseconds: 500)}) async {

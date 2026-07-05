@@ -34,6 +34,7 @@ void main() {
             authController: authController,
             userRepository: userRepository,
             transactionRepository: transactionRepository,
+            storageService: storageService,
           ),
         ),
       ],
