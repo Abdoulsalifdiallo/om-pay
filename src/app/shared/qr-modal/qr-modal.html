@@ -1,0 +1,22 @@
+<div class="qr-modal__backdrop" (click)="close.emit()">
+  <div class="qr-modal__card" (click)="$event.stopPropagation()">
+    @if (title()) {
+      <h2 class="qr-modal__title">{{ title() }}</h2>
+    }
+    @if (subtitle()) {
+      <p class="qr-modal__subtitle">{{ subtitle() }}</p>
+    }
+
+    <div class="qr-modal__code">
+      @if (qrDataUrl(); as src) {
+        <img [src]="src" [alt]="value()" width="220" height="220" />
+      } @else {
+        <div class="qr-modal__placeholder"></div>
+      }
+    </div>
+
+    <p class="qr-modal__value">{{ value() }}</p>
+
+    <button type="button" class="om-btn om-btn--ghost" (click)="close.emit()">{{ closeLabel() }}</button>
+  </div>
+</div>

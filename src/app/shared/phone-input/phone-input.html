@@ -1,0 +1,16 @@
+<div class="phone-input">
+  <select class="om-input phone-input__code" [value]="countryCode()" (change)="onCodeChange($event)">
+    @for (country of countries; track country.code) {
+      <option [value]="country.code">{{ country.flag }} {{ country.code }}</option>
+    }
+  </select>
+  <input
+    class="om-input phone-input__number"
+    type="tel"
+    inputmode="numeric"
+    maxlength="9"
+    [value]="phone()"
+    [placeholder]="placeholder()"
+    (input)="onPhoneChange($event)"
+  />
+</div>

@@ -1,0 +1,61 @@
+.qr-modal {
+  &__backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 200;
+    padding: 1.5rem;
+  }
+
+  &__card {
+    background: var(--om-surface);
+    color: var(--om-text);
+    border-radius: 20px;
+    padding: 1.5rem;
+    max-width: 320px;
+    width: 100%;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  &__title {
+    margin: 0;
+    font-size: 1.15rem;
+  }
+
+  &__subtitle {
+    margin: 0 0 0.5rem;
+    color: var(--om-text-muted);
+    font-size: 0.9rem;
+  }
+
+  &__code {
+    display: flex;
+    justify-content: center;
+    margin-block: 0.5rem;
+
+    img {
+      border-radius: 12px;
+      background: #fff;
+      padding: 8px;
+    }
+  }
+
+  &__placeholder {
+    width: 220px;
+    height: 220px;
+    border-radius: 12px;
+    background: var(--om-border);
+  }
+
+  &__value {
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    margin: 0 0 0.5rem;
+  }
+}

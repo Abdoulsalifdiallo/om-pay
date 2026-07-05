@@ -1,0 +1,12 @@
+.phone-input {
+  display: flex;
+  gap: 0.5rem;
+
+  &__code {
+    flex: 0 0 6.5rem;
+  }
+
+  &__number {
+    flex: 1;
+  }
+}

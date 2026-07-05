@@ -1,0 +1,38 @@
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+  width: 100%;
+
+  &__key {
+    aspect-ratio: 1;
+    border-radius: 50%;
+    border: none;
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+    font-size: 1.5rem;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.15s ease;
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    &--action {
+      background: transparent;
+      font-size: 1.3rem;
+    }
+
+    &--confirm {
+      color: var(--om-success);
+    }
+
+    &--empty {
+      pointer-events: none;
+    }
+  }
+}

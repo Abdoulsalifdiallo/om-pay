@@ -1,0 +1,26 @@
+<div class="keypad">
+  @for (digit of gridDigits; track digit) {
+    <button type="button" class="keypad__key" (click)="digitPress.emit(digit)">{{ digit }}</button>
+  }
+
+  <button type="button" class="keypad__key keypad__key--action" (click)="backspace.emit()" aria-label="Effacer">
+    ⌫
+  </button>
+
+  @if (lastDigit !== undefined) {
+    <button type="button" class="keypad__key" (click)="digitPress.emit(lastDigit)">{{ lastDigit }}</button>
+  }
+
+  @if (canConfirm()) {
+    <button
+      type="button"
+      class="keypad__key keypad__key--action keypad__key--confirm"
+      (click)="confirm.emit()"
+      aria-label="Valider"
+    >
+      ✔
+    </button>
+  } @else {
+    <span class="keypad__key keypad__key--empty"></span>
+  }
+</div>
