@@ -27,6 +27,29 @@ Un seul dépôt, trois branches indépendantes (chaque branche contient un livra
 Voir [`SPEC.md`](./SPEC.md) pour la spécification fonctionnelle détaillée (écrans, flux,
 modèle de données, thème) commune aux deux implémentations.
 
+## Lancer le projet Flutter
+
+Cette branche (`flutter`) contient l'implémentation Flutter complète à sa racine.
+Seule la cible **web (Chrome)** est garantie de fonctionner sur toutes les machines
+de correction ; le code `lib/` reste multiplateforme (Android/iOS/desktop) mais n'a
+été vérifié qu'via le build web dans cet environnement.
+
+```bash
+flutter pub get
+flutter run -d chrome
+flutter build web
+```
+
+`flutter analyze` doit rester sans avertissement évitable et `flutter build web`
+doit réussir avant tout commit.
+
+### Identifiants de démonstration
+
+Toutes les données sont mockées localement (pas de backend) :
+
+- Téléphone : `777669595` (indicatif Sénégal `+221`)
+- Code PIN : `1234`
+
 ## Auteur
 
 Projet réalisé dans le cadre de l'examen de rattrapage L3 S2.
