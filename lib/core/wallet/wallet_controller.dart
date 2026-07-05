@@ -15,21 +15,13 @@ import 'validators/transfer_validator.dart';
 /// entre validateurs (Strategy), fabrique de transaction (Factory) et
 /// dépôts de données (Repository). Notifie ses observateurs (Observer) à
 /// chaque changement d'état pertinent pour l'UI.
-// Les paramètres nommés `userRepository`/`transactionRepository` ne sont pas
-// convertis en "initializing formals" (`this._userRepository`) : le nom d'un
-// formal serait alors préfixé par `_`, ce qui le rendrait impossible à
-// utiliser comme argument nommé depuis main.dart (autre bibliothèque).
 class WalletController extends ChangeNotifier {
   WalletController({
     required AuthController authController,
-    required UserRepository userRepository,
-    required TransactionRepository transactionRepository,
+    required this._userRepository,
+    required this._transactionRepository,
     required StorageService storageService,
   })  : _auth = authController,
-        // ignore: prefer_initializing_formals
-        _userRepository = userRepository,
-        // ignore: prefer_initializing_formals
-        _transactionRepository = transactionRepository,
         _storage = storageService;
 
   final AuthController _auth;
