@@ -70,6 +70,8 @@ class LocaleController extends ChangeNotifier {
     'country_ivory_coast': 'Côte d\'Ivoire',
     'country_mali': 'Mali',
     'error_phone': 'Numéro invalide (9 chiffres commençant par 7)',
+    'error_country_unsupported':
+        'Cet indicatif n\'est pas encore pris en charge dans cette démo (Sénégal +221 uniquement)',
   };
 
   static const Map<String, String> _en = {
@@ -127,6 +129,8 @@ class LocaleController extends ChangeNotifier {
     'country_ivory_coast': 'Ivory Coast',
     'country_mali': 'Mali',
     'error_phone': 'Invalid number (9 digits starting with 7)',
+    'error_country_unsupported':
+        'This country code is not supported yet in this demo (Senegal +221 only)',
   };
 
   Future<void> load() async {

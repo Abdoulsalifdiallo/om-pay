@@ -96,7 +96,7 @@ class _PinScreenState extends State<PinScreen> {
                 label: Text(t('close'), style: const TextStyle(color: Colors.white70)),
               ),
             ),
-            Icon(Icons.account_balance_wallet_rounded, color: AppColors.orange, size: 40),
+            Image.asset('assets/images/icon-orange-money.png', height: 40),
             const SizedBox(height: 24),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 32),

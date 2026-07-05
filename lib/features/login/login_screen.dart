@@ -42,6 +42,11 @@ class _LoginScreenState extends State<LoginScreen> {
   }
 
   Future<void> _submit(LocaleController locale, AuthController auth) async {
+    if (_selectedCountry.dialCode != '+221') {
+      setState(() => _errorKey = 'error_country_unsupported');
+      return;
+    }
+
     final phone = _phoneController.text.trim();
     if (!_senegalesePhonePattern.hasMatch(phone)) {
       setState(() => _errorKey = 'error_phone');
@@ -74,22 +79,33 @@ class _LoginScreenState extends State<LoginScreen> {
         child: Column(
           children: [
             const SizedBox(height: 16),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Icon(Icons.account_balance_wallet_rounded,
-                    color: Theme.of(context).colorScheme.primary, size: 28),
-                const SizedBox(width: 8),
-                Text(
-                  'OM Pay',
-                  style: Theme.of(context)
-                      .textTheme
-                      .titleLarge
-                      ?.copyWith(fontWeight: FontWeight.bold),
-                ),
-              ],
+            Image.asset('assets/images/logo-orange-money.png', height: 26),
+            Expanded(
+              flex: 5,
+              child: Stack(
+                fit: StackFit.expand,
+                children: [
+                  Image.asset('assets/images/login-background.png', fit: BoxFit.cover),
+                  Container(
+                    decoration: const BoxDecoration(
+                      gradient: LinearGradient(
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
+                        colors: [Color(0x59121214), Color(0xF2121214)],
+                      ),
+                    ),
+                  ),
+                  Theme(
+                    data: Theme.of(context).copyWith(
+                      textTheme: Theme.of(context)
+                          .textTheme
+                          .apply(bodyColor: Colors.white, displayColor: Colors.white),
+                    ),
+                    child: OnboardingCarousel(t: t),
+                  ),
+                ],
+              ),
             ),
-            Expanded(flex: 5, child: OnboardingCarousel(t: t)),
             Expanded(
               flex: 6,
               child: Container(

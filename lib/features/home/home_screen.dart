@@ -222,7 +222,14 @@ class _HomeScreenState extends State<HomeScreen> {
                   ),
                   child: Row(
                     children: [
-                      const Icon(Icons.bolt_rounded, color: AppColors.orange),
+                      ClipRRect(
+                        borderRadius: BorderRadius.circular(8),
+                        child: Image.asset(
+                          'assets/images/icon-maxit.png',
+                          width: 28,
+                          height: 28,
+                        ),
+                      ),
                       const SizedBox(width: 12),
                       Expanded(child: Text(t('max_it_banner'))),
                     ],
