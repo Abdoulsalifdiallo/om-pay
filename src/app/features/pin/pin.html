@@ -1,0 +1,31 @@
+<div class="pin">
+  <button type="button" class="pin__close" (click)="close()">{{ i18n.t('pin.close') }}</button>
+
+  <svg class="pin__logo" width="48" height="48" viewBox="0 0 56 56" fill="none" aria-hidden="true">
+    <circle cx="28" cy="28" r="28" fill="#FF7900" />
+    <path d="M16 30l8 8 16-18" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+  </svg>
+
+  <h1>{{ i18n.t('pin.title') }}</h1>
+  <p class="pin__subtitle">{{ i18n.t('pin.subtitle') }}</p>
+
+  <div class="pin__indicators">
+    @for (filled of indicators(); track $index) {
+      <span class="pin__indicator" [class.pin__indicator--filled]="filled"></span>
+    }
+  </div>
+
+  @if (errorMessage()) {
+    <p class="pin__error">{{ errorMessage() }}</p>
+  }
+
+  <div class="pin__keypad">
+    <app-keypad
+      [digits]="digits()"
+      [canConfirm]="canConfirm()"
+      (digitPress)="pressDigit($event)"
+      (backspace)="backspace()"
+      (confirm)="confirm()"
+    />
+  </div>
+</div>

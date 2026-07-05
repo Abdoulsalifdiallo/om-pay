@@ -1,0 +1,67 @@
+.pin {
+  min-height: 100%;
+  background: var(--om-bg-dark);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1.5rem 1.75rem 2rem;
+  position: relative;
+  text-align: center;
+
+  &__close {
+    align-self: flex-end;
+    background: transparent;
+    border: none;
+    color: #a2a2ab;
+    font-size: 0.9rem;
+    cursor: pointer;
+  }
+
+  &__logo {
+    margin: 0.5rem 0 1.25rem;
+  }
+
+  h1 {
+    font-size: 1.15rem;
+    margin: 0 0 0.5rem;
+  }
+
+  &__subtitle {
+    color: #a2a2ab;
+    font-size: 0.9rem;
+    margin: 0 0 2rem;
+    max-width: 280px;
+  }
+
+  &__indicators {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+  }
+
+  &__indicator {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 2px solid #a2a2ab;
+
+    &--filled {
+      background: var(--om-orange);
+      border-color: var(--om-orange);
+    }
+  }
+
+  &__error {
+    color: var(--om-danger);
+    font-size: 0.85rem;
+    min-height: 1.2rem;
+    margin: 0 0 1rem;
+  }
+
+  &__keypad {
+    margin-top: auto;
+    width: 100%;
+    max-width: 280px;
+  }
+}
