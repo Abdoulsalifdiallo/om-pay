@@ -27,6 +27,18 @@ Un seul dépôt, trois branches indépendantes (chaque branche contient un livra
 Voir [`SPEC.md`](./SPEC.md) pour la spécification fonctionnelle détaillée (écrans, flux,
 modèle de données, thème) commune aux deux implémentations.
 
+## Contenu de cette branche (`design-pattern`)
+
+Cette branche documente et illustre, indépendamment des frameworks Angular/Flutter, les
+design patterns appliqués dans les deux implémentations de OM Pay :
+
+- [`docs/DESIGN_PATTERNS.md`](./docs/DESIGN_PATTERNS.md) — pour chaque pattern : le
+  problème résolu, la solution retenue, et l'endroit exact où il est implémenté dans
+  chacune des deux applications (chemin de fichier précis).
+- [`examples/`](./examples) — mini-projet Node/TypeScript **exécutable**, indépendant de
+  tout framework, qui implémente les 6 patterns appliqués au domaine métier de OM Pay
+  (transfert d'argent). Voir [`examples/README.md`](./examples/README.md) pour l'exécuter.
+
 ## Auteur
 
 Projet réalisé dans le cadre de l'examen de rattrapage L3 S2.

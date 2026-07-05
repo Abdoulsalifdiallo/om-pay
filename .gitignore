@@ -24,8 +24,22 @@ android/**/GeneratedPluginRegistrant.java
 *.freezed.dart
 
 # === Editors / OS ===
-.vscode/
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
 .idea/
 *.iml
 .DS_Store
 Thumbs.db
+
+# === Angular CLI extras ===
+/out-tsc
+/bazel-out
+/coverage
+/typings
+__screenshots__/
+connect.lock
+libpeerconnection.log
+testem.log

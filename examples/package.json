@@ -1,0 +1,14 @@
+{
+  "name": "om-pay-design-patterns-examples",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Exemples exécutables, indépendants de tout framework, des design patterns utilisés dans OM Pay (Angular + Flutter).",
+  "scripts": {
+    "demo": "ts-node src/index.ts"
+  },
+  "devDependencies": {
+    "ts-node": "^10.9.2",
+    "typescript": "^5.6.3",
+    "@types/node": "^22.9.0"
+  }
+}
