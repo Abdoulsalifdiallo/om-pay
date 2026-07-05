@@ -39,17 +39,28 @@
     padding: 1.5rem 2rem;
     gap: 1rem;
     min-height: 260px;
+    color: #fff;
+    background:
+      linear-gradient(180deg, rgba(18, 18, 20, 0.35) 0%, var(--om-bg-dark) 88%),
+      url('/images/login-background.png') center top / cover no-repeat;
+  }
+
+  &__logo {
+    height: 32px;
+    width: auto;
+    align-self: flex-start;
   }
 
   &__slide {
     h1 {
       font-size: 1.4rem;
       margin: 0 0 0.5rem;
+      color: var(--om-orange);
     }
 
     p {
       margin: 0;
-      color: var(--om-text-muted);
+      color: rgba(255, 255, 255, 0.85);
       font-size: 0.95rem;
     }
   }
