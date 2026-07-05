@@ -1,0 +1,31 @@
+# === Node / Angular ===
+node_modules/
+dist/
+.angular/
+npm-debug.log*
+*.tsbuildinfo
+.env
+
+# === Flutter / Dart ===
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+.pub/
+build/
+ios/Flutter/.last_build_id
+android/.gradle/
+android/local.properties
+android/**/GeneratedPluginRegistrant.java
+**/ios/Pods/
+**/ios/.symlinks/
+*.g.dart
+*.freezed.dart
+
+# === Editors / OS ===
+.vscode/
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
